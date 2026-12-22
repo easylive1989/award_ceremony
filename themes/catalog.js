@@ -1,6 +1,6 @@
 // Add a local theme here. No changes to app.js or index.html are needed.
 window.AWARD_THEME_CATALOG = {
-  assetVersion: '20261222-fireworks-2',
+  assetVersion: '20261222-music-1',
   defaultId: 'black-gold',
   themes: [
     {
@@ -42,6 +42,7 @@ window.AWARD_THEME_CATALOG = {
       id: 'fireworks',
       name: '夜空煙火',
       nameEn: 'Night Fireworks',
+      musicId: 'night-sky-fireworks',
       stylesheet: 'themes/fireworks/theme.css',
       script: 'themes/fireworks/theme.js',
     },

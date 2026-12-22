@@ -225,8 +225,9 @@ body:has(#stage:not(.hidden))::before { display: none; }
 .form-card.team-names-hidden .team-input-group { display: none; }
 .award-item > .input-group:first-child { grid-column: 1 / 7; }
 .award-item > .team-input-group { grid-column: 7 / 13; }
-.award-item > .theme-input-group { grid-column: 1 / 6; }
-.award-item > .item-actions { grid-column: 6 / 13; align-self: end; }
+.award-item > .theme-input-group { grid-column: 1 / 5; }
+.award-item > .music-input-group { grid-column: 5 / 9; }
+.award-item > .item-actions { grid-column: 9 / 13; align-self: end; }
 .form-card.team-names-hidden .award-item > .input-group:first-child { grid-column: 1 / 13; }
 
 .award-item:hover {
@@ -330,17 +331,24 @@ body:has(#stage:not(.hidden))::before { display: none; }
 .stage-viewport { position: relative; width: min(100vw, 177.7778vh); height: min(100vh, 56.25vw); }
 .theme-surface { container-type: inline-size; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; isolation: isolate; }
 .btn:disabled { opacity: .5; cursor: wait; }
+/* Two menus and three buttons no longer fit on one line. */
+@media (max-width: 1000px) {
+  .award-item > .theme-input-group { grid-column: 1 / 7; }
+  .award-item > .music-input-group { grid-column: 7 / 13; }
+  .award-item > .item-actions { grid-column: 1 / 13; }
+}
 @media (max-width: 520px) {
   .award-item {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
   .award-item > .input-group:first-child,
   .award-item > .team-input-group,
   .award-item > .theme-input-group,
+  .award-item > .music-input-group,
   .award-item > .item-actions,
   .form-card.team-names-hidden .award-item > .input-group:first-child { grid-column: 1; }
-  .item-actions { justify-content: stretch; }
+  .item-actions { justify-content: stretch; flex-wrap: wrap; }
   .play-award-btn, .test-award-btn { flex: 1; justify-content: center; }
   .form-footer {
     flex-direction: column;

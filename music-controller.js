@@ -1,4 +1,4 @@
-// One shared audio element: restart on each slide, continue across theme changes.
+// One shared audio element: restart on each slide with that award's track.
 class AwardMusicController {
   constructor(audio, toggle, volume, status, translate = key => key) {
     this.audio = audio;
@@ -30,8 +30,10 @@ class AwardMusicController {
     this.syncControls();
   }
 
-  start() {
+  start(src) {
     this.active = true;
+    // Reassigning an unchanged source would reload it needlessly.
+    if (src && this.audio.getAttribute('src') !== src) this.audio.src = src;
     this.audio.currentTime = 0;
     this.play();
   }

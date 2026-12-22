@@ -15,7 +15,7 @@ const AWARD_STORAGE_KEY = 'award_ceremony_data';
 const UI_COPY = {
   documentTitle: '頒獎典禮播放系統',
   heading: '頒獎典禮播放系統',
-  themeLabel: '舞台外觀', musicLabel: '配樂音量', musicControls: '配樂控制',
+  themeLabel: '舞台外觀', awardMusicLabel: '配樂', awardMusicAria: '第 {number} 個獎項的配樂', awardMusicAuto: '自動（配合舞台外觀）', musicLabel: '配樂音量', musicControls: '配樂控制',
   displayRegion: '播放螢幕設定', displayLabel: '播放螢幕', displayControls: '播放螢幕控制', currentDisplay: '目前所在螢幕', detectDisplays: '偵測螢幕',
   displayHelp: '初次偵測時，瀏覽器會詢問多螢幕管理權限。',
   listTitle: '得獎名單', addAward: '新增得獎項目', loadSample: '載入範例資料', clearAll: '清空',
@@ -247,6 +247,19 @@ class AwardCeremonyApp {
     return catalog.themes.some(theme => theme.id === id) ? id : catalog.defaultId;
   }
 
+  // 'auto' follows the stage theme; unknown or removed tracks fall back to it.
+  normalizeMusicId(id) {
+    return window.AWARD_MUSIC_CATALOG.tracks.some(track => track.id === id) ? id : 'auto';
+  }
+
+  getAwardMusicSrc(award) {
+    const { tracks, defaultId } = window.AWARD_MUSIC_CATALOG;
+    const theme = window.AWARD_THEME_CATALOG.themes.find(item => item.id === this.normalizeThemeId(award.themeId));
+    const chosen = this.normalizeMusicId(award.musicId);
+    const id = chosen === 'auto' ? theme?.musicId : chosen;
+    return (tracks.find(track => track.id === id) ?? tracks.find(track => track.id === defaultId)).src;
+  }
+
   getLegacyThemeId() {
     let saved;
     try { saved = localStorage.getItem('award_ceremony_theme'); } catch { /* Legacy preference is optional. */ }
@@ -299,6 +312,7 @@ class AwardCeremonyApp {
           savedAwards = (isLegacyDefault ? DEFAULT_AWARDS : parsed).map(award => ({
             ...award,
             themeId: this.normalizeThemeId(award.themeId || legacyThemeId),
+            musicId: this.normalizeMusicId(award.musicId),
           }));
           migratedLegacyDefaults = isLegacyDefault || parsed.some(award => !award.themeId || award.themeId !== this.normalizeThemeId(award.themeId));
         }
@@ -307,7 +321,7 @@ class AwardCeremonyApp {
       console.warn('Unable to restore the award list from local storage:', error);
     }
 
-    this.awards = savedAwards ?? DEFAULT_AWARDS.map(award => ({ ...award, themeId: this.getLegacyThemeId() }));
+    this.awards = savedAwards ?? DEFAULT_AWARDS.map(award => ({ ...award, themeId: this.getLegacyThemeId(), musicId: 'auto' }));
     if (migratedLegacyDefaults) this.saveState();
     this.renderList();
   }
@@ -326,6 +340,7 @@ class AwardCeremonyApp {
       category: category,
       team: team,
       themeId: window.AWARD_THEME_CATALOG.defaultId,
+      musicId: 'auto',
     };
     this.awards.push(item);
     this.saveState();
@@ -347,7 +362,7 @@ class AwardCeremonyApp {
   }
 
   loadSampleData() {
-    this.awards = DEFAULT_AWARDS.map(award => ({ ...award, themeId: window.AWARD_THEME_CATALOG.defaultId }));
+    this.awards = DEFAULT_AWARDS.map(award => ({ ...award, themeId: window.AWARD_THEME_CATALOG.defaultId, musicId: 'auto' }));
     this.saveState();
     this.renderList();
   }
@@ -390,6 +405,10 @@ class AwardCeremonyApp {
           <label>${this.t('themeLabel')}</label>
           <select class="award-theme-select" aria-label="${this.t('themeAria', { number: index + 1 })}"></select>
         </div>
+        <div class="input-group music-input-group">
+          <label>${this.t('awardMusicLabel')}</label>
+          <select class="award-music-select" aria-label="${this.t('awardMusicAria', { number: index + 1 })}"></select>
+        </div>
         <div class="item-actions">
           <button class="btn btn-primary btn-compact play-award-btn" type="button" aria-label="${this.t('playOneAria', { number: index + 1 })}"><img class="guide-icon" src="assets/icons/presentation.png" alt="" aria-hidden="true">${this.t('playOne')}</button>
           <button class="btn btn-outline btn-compact test-award-btn" type="button" aria-label="${this.t('testOneAria', { number: index + 1 })}"><img class="guide-icon" src="assets/icons/preview.png" alt="" aria-hidden="true">${this.t('testOne')}</button>
@@ -404,11 +423,16 @@ class AwardCeremonyApp {
       const testBtn = row.querySelector('.test-award-btn');
       const delBtn = row.querySelector('.del-btn');
       const themeSelect = row.querySelector('.award-theme-select');
+      const musicSelect = row.querySelector('.award-music-select');
 
       for (const theme of window.AWARD_THEME_CATALOG.themes) {
         themeSelect.add(new Option(this.themeName(theme), theme.id));
       }
       themeSelect.value = award.themeId;
+
+      musicSelect.add(new Option(this.t('awardMusicAuto'), 'auto'));
+      for (const track of window.AWARD_MUSIC_CATALOG.tracks) musicSelect.add(new Option(track.name, track.id));
+      musicSelect.value = this.normalizeMusicId(award.musicId);
 
       playBtn.disabled = !this.themeManager?.current;
       testBtn.disabled = !this.themeManager?.current;
@@ -423,6 +447,10 @@ class AwardCeremonyApp {
 
       themeSelect.addEventListener('change', (e) => {
         this.updateItem(award.id, 'themeId', this.normalizeThemeId(e.target.value));
+      });
+
+      musicSelect.addEventListener('change', (e) => {
+        this.updateItem(award.id, 'musicId', this.normalizeMusicId(e.target.value));
       });
 
       playBtn.addEventListener('click', () => {
@@ -522,7 +550,7 @@ class AwardCeremonyApp {
     this.stageOverlay.classList.remove('is-loading');
     this.stageOverlay.setAttribute('aria-busy', 'false');
     this.slideLoading = false;
-    this.music.start();
+    this.music.start(this.getAwardMusicSrc(current));
   }
 
   advancePresentation() {

@@ -16,17 +16,20 @@
 
 首頁的播放設定區同時提供螢幕選擇、靜音及音量調整；配樂預設為 35%，並記住音量與靜音設定。設定時不會自動播放；進入展示後套用設定。全螢幕不顯示頁碼、操作提示或控制列；如需調整音量，按 Esc 返回設定。
 
-更換配樂可更新 `index.html` 中 `#award-music` 的 `src`；所有皮膚共用這個音訊元素，不需修改皮膚檔案。循環保留原音檔的開頭及結尾，不另外剪接。
+每筆名單的「配樂」可各自選曲並儲存在瀏覽器中。預設為「自動（配合舞台外觀）」：夜空煙火使用 Night Sky Fireworks，其他外觀使用 Triomphe Éclatant。
+
+新增配樂時，將音檔放入 `assets/audio/`，並在 `music-catalog.js` 的 `tracks` 加入 `id`、`name` 與 `src`。若要讓某款外觀自動使用該曲，在 `themes/catalog.js` 的該外觀加入 `musicId`；`defaultId` 是其他外觀的預設曲。循環保留原音檔的開頭及結尾，不另外剪接。
 
 ## 檔案分工
 
 | 檔案 | 職責 |
 | --- | --- |
 | `app.js` | 名單、儲存、手動換頁、全螢幕、每筆舞台外觀 |
+| `music-catalog.js` | 可選配樂清單及預設曲 |
 | `music-controller.js` | 共用配樂播放、循環、停止、音量與靜音設定 |
 | `theme-manager.js` | 載入及切換舞台外觀，傳遞得獎資料，釋放舊外觀資源 |
 | `style.css` | 設定頁、16:9 舞台容器、共用控制按鈕 |
-| `assets/audio/` | 共用頒獎配樂，目前收錄 `triomphe-eclatant.mp3`（Triomphe Éclatant） |
+| `assets/audio/` | 共用頒獎配樂，收錄 `triomphe-eclatant.mp3`（Triomphe Éclatant）與 `night-sky-fireworks.mp3`（以 Suno 產生的 Night Sky Fireworks） |
 | `assets/icons/` | 設定頁使用的介面圖示 |
 | `themes/catalog.js` | 可選舞台外觀清單及預設外觀 |
 | `themes/black-gold/` | 黑金榮耀的版面、CSS、Canvas 動畫 |
