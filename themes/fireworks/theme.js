@@ -37,7 +37,8 @@ window.AwardThemes.set('fireworks', (host) => {
   }
 
   function nearCity() {
-    const signs = ['#ff5f7e', '#38d6c4', '#ffb43d', '#7f8cff', '#ff8a4c'];
+    // Muted shopfronts keep attention on Clawd and the rocket.
+    const signs = ['#3d2c55', '#24405a', '#4a3a52', '#2f3568', '#46344a'];
     let svg = '';
     for (let x = -30; x < 1620;) {
       const width = 105 + random() * 70;
@@ -47,7 +48,7 @@ window.AwardThemes.set('fireworks', (host) => {
       svg += building(x, width, top, pick(['#10163a', '#131a42', '#0e1333']), ['#ffe3a0', '#ffcf73', '#fff0c9'], .5);
       // Rooftop water tank, awning and a lit storefront.
       svg += `<path d="M${x + 18} ${top}v-16h26v16" fill="#0c1130"/>
-        <rect x="${x + 6}" y="697" width="${width - 12}" height="52" fill="#ffdf9b" opacity=".85"/>
+        <rect x="${x + 6}" y="697" width="${width - 12}" height="52" fill="#e8b878" opacity="${random() < .35 ? .3 : .1}"/>
         <path d="M${x + width / 3} 697v52M${x + width * 2 / 3} 697v52" stroke="#10163a" stroke-width="5"/>
         <path d="M${x + 2} 682h${width - 4}l5 18H${x - 3}z" fill="${sign}"/>`;
       if (random() > .4) svg += `<rect x="${x + width - 17}" y="${top + 24}" width="15" height="62" rx="3" fill="${pick(signs)}"/>`;
