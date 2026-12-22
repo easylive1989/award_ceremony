@@ -1,6 +1,6 @@
 // Add a local theme here. No changes to app.js or index.html are needed.
 window.AWARD_THEME_CATALOG = {
-  assetVersion: '20260923-claude-stars-5',
+  assetVersion: '20261222-fireworks-1',
   defaultId: 'black-gold',
   themes: [
     {
@@ -37,6 +37,13 @@ window.AWARD_THEME_CATALOG = {
       nameEn: 'Dungeon Treasure',
       stylesheet: 'themes/dungeon/theme.css',
       script: 'themes/dungeon/theme.js',
+    },
+    {
+      id: 'fireworks',
+      name: '夜空煙火',
+      nameEn: 'Night Fireworks',
+      stylesheet: 'themes/fireworks/theme.css',
+      script: 'themes/fireworks/theme.js',
     },
     {
       id: 'neon',

@@ -34,6 +34,7 @@
 | `themes/claude-paper/` | Claude 舞台的信封揭曉與頒獎台動畫 |
 | `themes/claude-final/` | 以 Claude 舞台為基礎，加入四邊金色月桂葉框 |
 | `themes/neon/` | 霓虹光幕的獨立版面、CSS 動畫；可複製作為範本 |
+| `themes/fireworks/` | 夜空煙火的 SVG 夜景、Canvas 火花與升空鏡頭 |
 | `themes/dungeon/` | 地下城 SVG 場景、Three.js 3D 寶箱與羊皮捲軸揭曉動畫 |
 
 每款皮膚有自己的 DOM 結構，不必沿用黑金版的獎盃或文字排列。共用程式只傳入 `{ category, team }`，不查詢皮膚裡的元素。
@@ -65,6 +66,14 @@
 文字會隨舞台及長隊名自動縮放；減少動態效果模式仍等待點擊，點擊後直接顯示展開的捲軸。3D 只在揭曉期間繪製連續影格，等待與揭曉完成後停止；隱藏舞台或頁籤時暫停，換皮時釋放 GPU 材質、幾何、貼圖、context 與監聽器。新增此皮膚不更動預設外觀或既有名單。
 
 地下城的可編輯原始碼在 `themes/dungeon/src/theme.js` 與 `src/chest-model.js`，修改後執行 `npm run build:dungeon`，產生已包含 Three.js 的一般 script `themes/dungeon/theme.js`。產物一併納入版本控制，使用網站不需要安裝 npm 或建置。Three.js 的 MIT 授權保留在 `themes/dungeon/THREE-LICENSE.txt`。
+
+## 夜空煙火
+
+在該筆名單的「舞台外觀」選擇「夜空煙火」。等待畫面是夜晚的城市街景，Clawd 拿著點火棒站在草地上，旁邊立著一支煙火；獎項固定在頂部。
+
+點擊舞台或按空白鍵後，Clawd 傾身點燃引線並往後跳開，約 1.4 秒時煙火升空。鏡頭隨煙火上升，草地、街景與遠方大樓依遠近以不同速度下沉，最後只剩明月與台北 101。約 4.7 秒到達最高點爆炸，隊伍名稱從中心放大，之後兩側持續施放小煙火。沿用共用配樂，不另外加入音效。
+
+整段揭曉由 `themes/fireworks/theme.js` 開頭的時間常數（`IGNITE_AT`、`LAUNCH_AT`、`BURST_AT`、`SETTLED_AT`）控制，各圖層的下沉距離在 `DEPTH`。減少動態效果模式仍等待點擊，點擊後直接顯示爆炸與得獎隊伍的靜態畫面。
 
 ## 新增皮膚
 
