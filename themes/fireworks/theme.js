@@ -110,7 +110,7 @@ window.AwardThemes.set('fireworks', (host) => {
     ${layer('flight', `<g class="fw-rocket"><path d="M0 40v88" stroke="#c79a62" stroke-width="7" stroke-linecap="round"/>
       <path d="M-22-46h44V52h-44z" fill="#e34d5c"/><path d="M-22-22 22-46v24L-22 2zM-22 26 22 2v24L-22 50z" fill="#ffd98a"/><path d="M-30-44 0-94l30 50z" fill="#ffc34d"/><path d="M-22 52h44l-7 12h-30z" fill="#7d2b45"/></g>`)}
     <header class="fw-header" aria-live="polite" aria-atomic="true"><div class="fw-label">獎項<span lang="en">AWARD</span></div><div class="fw-category" data-award-category></div></header>
-    <div class="fw-suspense">今晚的光芒，屬於…<span lang="en">Tonight’s sky belongs to…</span></div>
+    <div class="fw-suspense">今晚的光芒，屬於…<span lang="en">Tonight, the sky lights up for…</span></div>
     <section class="fw-result" aria-live="polite" aria-atomic="true"><div class="fw-team" data-award-team></div><div class="fw-congrats">恭喜獲獎<span lang="en">CONGRATULATIONS</span></div></section>
     <div class="fw-flash" aria-hidden="true"></div>
   `;

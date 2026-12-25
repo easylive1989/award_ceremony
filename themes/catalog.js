@@ -1,6 +1,6 @@
 // Add a local theme here. No changes to app.js or index.html are needed.
 window.AWARD_THEME_CATALOG = {
-  assetVersion: '20261222-music-1',
+  assetVersion: '20261225-copy-1',
   defaultId: 'black-gold',
   themes: [
     {
